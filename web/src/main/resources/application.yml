@@ -1,0 +1,44 @@
+spring:
+  #  r2dbc:
+  #    url: r2dbc:postgresql://localhost:5432/postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: secret
+  security:
+    user:
+      name: user
+      password: user
+  sql:
+    init:
+      mode: always
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  cache:
+    type: simple
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+logging:
+  pattern.console: "%d{HH:mm:ss.SSS} [%12.12t] %clr(${LOG_LEVEL_PATTERN:%5p}) %.20logger{20} - %msg%n"
+  level:
+    org.hibernate.SQL: DEBUG
+    org.springframework.amqp.rabbit: DEBUG
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
+
+management:
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
